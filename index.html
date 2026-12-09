@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王腾文 · 个人简历</title>
+<style>
+  :root{
+    --navy:#1F3864;
+    --navy-2:#2C4E8A;
+    --accent:#C8A15A;
+    --ink:#1B2333;
+    --ink-2:#4A5568;
+    --ink-3:#7A8699;
+    --line:#E6EAF2;
+    --bg:#F4F6FA;
+    --card:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+  html{background:#FFFFFF;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);
+    width:390px;margin:0 auto;
+    font-size:13px;line-height:1.65;
+    overflow-x:hidden;
+  }
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(150deg,#1B3059 0%,#1F3864 45%,#2C4E8A 100%);
+    color:#fff;padding:26px 22px 22px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-70px;top:-90px;
+    width:230px;height:230px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,161,90,.30) 0%,rgba(200,161,90,0) 70%);
+  }
+  .hero-top{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+  .hero-info{min-width:0;flex:1;}
+  .avatar{
+    width:64px;height:64px;border-radius:16px;flex:0 0 64px;
+    background:linear-gradient(160deg,#F0DDB6,#C8A15A);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;font-weight:700;color:#2A2113;letter-spacing:1px;
+    box-shadow:0 6px 16px rgba(0,0,0,.22);
+  }
+  .name-line{display:flex;align-items:baseline;gap:8px;}
+  .name{font-size:25px;font-weight:700;letter-spacing:2px;}
+  .name-en{font-size:10px;opacity:.62;letter-spacing:1.6px;text-transform:uppercase;}
+  .target{margin-top:5px;font-size:12px;color:#E8D3A8;letter-spacing:.3px;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative;z-index:2;}
+  .chip{
+    font-size:10.5px;padding:3px 9px;border-radius:20px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+    color:#F2F6FF;letter-spacing:.2px;
+  }
+  .chip.gold{background:rgba(200,161,90,.22);border-color:rgba(200,161,90,.55);color:#F5E3BE;}
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--card);margin:-14px 14px 0;border-radius:14px;
+    padding:6px 16px;display:block;
+    box-shadow:0 8px 22px rgba(31,56,100,.10);
+    position:relative;z-index:3;
+  }
+  .c-item{display:flex;align-items:center;gap:9px;padding:9px 0;
+    border-bottom:1px dashed #EFF2F8;min-width:0;}
+  .c-item:last-child{border-bottom:none;}
+  .c-ico{
+    width:22px;height:22px;border-radius:7px;flex:0 0 22px;
+    background:#EEF2FB;display:flex;align-items:center;justify-content:center;
+  }
+  .c-ico svg{width:12px;height:12px;stroke:var(--navy);fill:none;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round;}
+  .c-label{font-size:11px;color:var(--ink-3);letter-spacing:.3px;flex:0 0 auto;}
+  .c-val{font-size:11.5px;color:var(--ink);font-weight:600;
+    margin-left:auto;text-align:right;white-space:nowrap;}
+  /* ---------- SECTION ---------- */
+  .sec{padding:20px 22px 2px;}
+  .sec-h{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .sec-h::before{content:"";width:3px;height:15px;border-radius:2px;
+    background:linear-gradient(180deg,var(--navy),var(--navy-2));}
+  .sec-t{font-size:14.5px;font-weight:700;letter-spacing:1px;}
+  .sec-e{font-size:9px;color:var(--ink-3);letter-spacing:1.4px;text-transform:uppercase;
+    margin-left:auto;font-weight:600;}
+  /* ---------- CARD ---------- */
+  .card{
+    background:var(--card);border-radius:12px;padding:14px 15px;
+    box-shadow:0 2px 10px rgba(31,56,100,.06);border:1px solid #EDF0F7;
+  }
+  .edu-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+  .edu-school{font-size:13.5px;font-weight:700;letter-spacing:.3px;}
+  .edu-date{font-size:10px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .edu-major{font-size:11.5px;color:var(--navy-2);font-weight:600;margin-top:3px;}
+  .edu-meta{display:flex;gap:14px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
+  .meta-k{font-size:9.5px;color:var(--ink-3);}
+  .meta-v{font-size:11px;font-weight:700;color:var(--ink);}
+  .meta-v.gold{color:#9A7326;}
+  .courses{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+  .course{font-size:9.5px;color:var(--ink-2);background:#F3F6FC;
+    border:1px solid #E6ECF7;padding:2.5px 7px;border-radius:5px;}
+  /* ---------- SKILLS ---------- */
+  .skill{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #EDF0F6;}
+  .skill:first-child{padding-top:2px;}
+  .skill:last-child{border-bottom:none;padding-bottom:2px;}
+  .sk-k{flex:0 0 62px;font-size:10.5px;color:var(--navy);font-weight:700;
+    letter-spacing:.3px;padding-top:2px;}
+  .sk-v{display:flex;flex-wrap:wrap;gap:4px;}
+  .tag{font-size:9.5px;color:var(--ink-2);background:#F4F7FD;border:1px solid #E7EDF8;
+    padding:2px 6px;border-radius:4px;line-height:1.5;}
+  /* ---------- PROJECT ---------- */
+  .proj{background:var(--card);border-radius:12px;padding:15px;margin-bottom:10px;
+    box-shadow:0 2px 10px rgba(31,56,100,.06);border:1px solid #EDF0F7;
+    border-left:3px solid var(--navy);}
+  .p-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
+  .p-name{font-size:12.5px;font-weight:700;letter-spacing:.2px;line-height:1.5;}
+  .p-date{font-size:9.5px;color:var(--ink-3);white-space:nowrap;padding-top:2px;
+    font-variant-numeric:tabular-nums;}
+  .p-sub{font-size:10px;color:var(--navy-2);margin-top:3px;font-weight:600;}
+  .p-award{display:inline-block;margin-top:8px;font-size:9.5px;font-weight:700;
+    color:#8A6520;background:linear-gradient(90deg,#FDF4E3,#FBEACA);
+    border:1px solid #F0DCB4;padding:2px 8px;border-radius:5px;letter-spacing:.3px;}
+  .p-desc{font-size:11px;color:var(--ink-2);margin-top:9px;line-height:1.75;}
+  .p-list{margin-top:9px;display:flex;flex-direction:column;gap:6px;}
+  .p-li{display:flex;gap:7px;font-size:10.5px;color:var(--ink-2);line-height:1.7;}
+  .dot{flex:0 0 5px;height:5px;border-radius:50%;background:var(--accent);margin-top:7px;}
+  .p-li b{color:var(--ink);font-weight:700;}
+  .p-out{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);
+    font-size:9.8px;color:var(--ink-3);line-height:1.6;}
+  .p-out b{color:var(--navy);}
+  /* ---------- AWARDS ---------- */
+  .award{display:flex;gap:9px;padding:9px 0;border-bottom:1px dashed #EDF0F6;}
+  .award:last-child{border-bottom:none;padding-bottom:0;}
+  .medal-ico{flex:0 0 20px;height:20px;border-radius:50%;margin-top:1px;
+    background:linear-gradient(150deg,#FBF0D8,#EDD9A8);border:1px solid #E8D3A6;
+    display:flex;align-items:center;justify-content:center;}
+  .medal-ico svg{width:11px;height:11px;fill:none;stroke:#8A6520;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round;}
+  .a-body{flex:1;}
+  .a-name{font-size:11px;font-weight:700;color:var(--ink);line-height:1.55;}
+  .a-meta{display:flex;gap:6px;align-items:center;margin-top:2px;flex-wrap:wrap;}
+  .a-level{font-size:9px;font-weight:700;color:#8A6520;background:#FBF0D8;
+    padding:1px 6px;border-radius:3px;}
+  .a-year{font-size:9px;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+  /* ---------- ATTACH ---------- */
+  a.att{text-decoration:none;color:inherit;}
+  .att{display:flex;align-items:center;gap:10px;background:var(--card);
+    border:1px solid #EDF0F7;border-radius:10px;padding:11px 13px;margin-bottom:8px;
+    box-shadow:0 2px 8px rgba(31,56,100,.05);}
+  .att-ico{flex:0 0 30px;height:30px;border-radius:9px;background:#EEF2FB;
+    display:flex;align-items:center;justify-content:center;}
+  .att-ico svg{width:15px;height:15px;stroke:var(--navy);fill:none;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round;}
+  .att-t{font-size:11px;font-weight:700;color:var(--ink);line-height:1.4;}
+  .att-s{font-size:9.5px;color:var(--ink-3);margin-top:1px;}
+  .att-go{margin-left:auto;font-size:9.5px;color:var(--navy-2);font-weight:700;
+    border:1px solid #D9E1F2;background:#F6F9FF;padding:3px 9px;border-radius:14px;white-space:nowrap;}
+  /* ---------- FOOTER ---------- */
+  .footer{margin-top:18px;padding:16px 22px 26px;text-align:center;}
+  .f-line{font-size:9px;color:var(--ink-3);line-height:1.9;letter-spacing:.3px;}
+  .f-badge{display:inline-flex;align-items:center;gap:5px;font-size:9px;color:var(--navy);
+    background:#EDF2FC;border:1px solid #DCE6F8;padding:3px 10px;border-radius:14px;margin-bottom:8px;}
+  .f-dot{width:5px;height:5px;border-radius:50%;background:#3BA55D;box-shadow:0 0 0 2px rgba(59,165,93,.18);}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-top">
+    <div class="avatar">王</div>
+    <div class="hero-info">
+      <div class="name-line">
+        <div class="name">王腾文</div>
+        <div class="name-en">Wang Tengwen</div>
+      </div>
+      <div class="target">求职意向 · JAVA 全栈开发 / 大模型开发</div>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip gold">蓝桥杯 省赛一等奖</span>
+    <span class="chip gold">计算机设计大赛 省三等奖</span>
+    <span class="chip">人工智能技术</span>
+    <span class="chip">2028 届</span>
+  </div>
+</header>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact">
+  <div class="c-item">
+    <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1z"/></svg></div>
+    <div class="c-label">手机 / 微信同号</div>
+    <div class="c-val">16698159716</div>
+  </div>
+  <div class="c-item">
+    <div class="c-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div>
+    <div class="c-label">电子邮箱</div>
+    <div class="c-val">wtw20070507@qq.com</div>
+  </div>
+  <div class="c-item">
+    <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8a5 5 0 0 0-.1-3.7s-1.2-.4-4 1.5a13.4 13.4 0 0 0-7 0C6.1.7 4.9 1.1 4.9 1.1A5 5 0 0 0 4.8 4.8 5.4 5.4 0 0 0 3.3 8.5c0 5.4 3.3 6.7 6.4 7a3.4 3.4 0 0 0-1 2.6V22"/></svg></div>
+    <div class="c-label">GitHub</div>
+    <div class="c-val">github.com/qt-code-t</div>
+  </div>
+  <div class="c-item">
+    <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M22 10 12 4 2 10l10 6 10-6z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+    <div class="c-label">学历 / 届别</div>
+    <div class="c-val">专科 · 2028 届</div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="sec">
+  <div class="sec-h"><div class="sec-t">教育背景</div><div class="sec-e">Education</div></div>
+  <div class="card">
+    <div class="edu-row">
+      <div class="edu-school">广东南华工商学院</div>
+      <div class="edu-date">2025.09 — 2028.06</div>
+    </div>
+    <div class="edu-major">人工智能技术 · 专科（在读）</div>
+    <div class="edu-meta">
+      <div><div class="meta-k">专业排名</div><div class="meta-v gold">前 10%</div></div>
+      <div><div class="meta-k">学制</div><div class="meta-v">三年制</div></div>
+      <div><div class="meta-k">预计毕业</div><div class="meta-v">2028.06</div></div>
+    </div>
+    <div class="courses">
+      <span class="course">Python 程序设计</span>
+      <span class="course">Java 程序设计</span>
+      <span class="course">数据结构与算法</span>
+      <span class="course">数据库原理</span>
+      <span class="course">机器学习</span>
+      <span class="course">Web 前端开发</span>
+      <span class="course">计算机网络</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec">
+  <div class="sec-h"><div class="sec-t">技术栈</div><div class="sec-e">Skills</div></div>
+  <div class="card">
+    <div class="skill"><div class="sk-k">编程语言</div><div class="sk-v"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">SQL</span></div></div>
+    <div class="skill"><div class="sk-k">后端框架</div><div class="sk-v"><span class="tag">Spring Boot</span><span class="tag">MyBatis</span><span class="tag">RESTful API</span></div></div>
+    <div class="skill"><div class="sk-k">大模型 &amp; AI</div><div class="sk-v"><span class="tag">Prompt Engineering</span><span class="tag">RAG 知识库</span><span class="tag">Agent 开发</span><span class="tag">DeepSeek API</span></div></div>
+    <div class="skill"><div class="sk-k">低代码</div><div class="sk-v"><span class="tag">金蝶苍穹</span><span class="tag">智能体开发</span><span class="tag">动态表单</span><span class="tag">业务单据</span></div></div>
+    <div class="skill"><div class="sk-k">数据库</div><div class="sk-v"><span class="tag">MySQL</span><span class="tag">数据建模</span></div></div>
+    <div class="skill"><div class="sk-k">前端</div><div class="sk-v"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">Vue（学习中）</span></div></div>
+    <div class="skill"><div class="sk-k">工具</div><div class="sk-v"><span class="tag">Git</span><span class="tag">VS Code</span><span class="tag">Linux 基础</span></div></div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="sec" id="projects">
+  <div class="sec-h"><div class="sec-t">项目经历</div><div class="sec-e">Projects</div></div>
+
+  <div class="proj">
+    <div class="p-top">
+      <div>
+        <div class="p-name">软件杯 B3 · 金蝶低代码智能体开发</div>
+        <div class="p-sub">AI 就业服务系统 · 数据模型 + Agent + RAG</div>
+      </div>
+      <div class="p-date">2026.06 —<br>至今</div>
+    </div>
+    <div class="p-desc">基于金蝶苍穹低代码平台与 DeepSeek 大模型，搭建覆盖「简历诊断—岗位匹配—政策问答—AI 面试」全流程的高校毕业生智能就业服务系统。</div>
+    <div class="p-list">
+      <div class="p-li"><span class="dot"></span><span><b>数据模型设计（13 个实体）</b>：涵盖学院 / 专业 / 企业 / 岗位 / 学生档案 / 实习申请 / 实习日志 / AI 面试记录等，含基础资料、动态表单、业务单据三类，定义字段、关联与约束。</span></div>
+      <div class="p-li"><span class="dot"></span><span><b>4 个 AI Agent 开发</b>：简历诊断（5 维评分 + JSON 报告）、岗位匹配（专业 30% / 技能 25% / 地点 20% / 薪资 15% / 学历 10% 加权排序）、政策问答（RAG 增强生成）、面试官（三类岗位 · 4 轮递进 · 三维评分）。</span></div>
+      <div class="p-li"><span class="dot"></span><span><b>2 个 RAG 知识库</b>：简历规范知识库（10 份文档）+ 就业政策知识库（50+ 条政策，覆盖 7 大分类），完成分块、向量化与检索效果验证。</span></div>
+    </div>
+    <div class="p-out">产出物：<b>13 个实体 · 4 个 Agent · 2 个 RAG 知识库 · 100+ 条模拟数据</b></div>
+  </div>
+
+  <div class="proj">
+    <div class="p-top">
+      <div>
+        <div class="p-name">智农云控 · 边缘智能应用</div>
+        <div class="p-sub">广东省大学生计算机设计大赛专项赛</div>
+      </div>
+      <div class="p-date">2026.03 —<br>2026.05</div>
+    </div>
+    <div class="p-award">省赛三等奖 · 省三第一名</div>
+    <div class="p-desc">基于边缘智能硬件完成「模型适配—边缘部署—场景应用—现场演示」全流程实操：在算力受限的边缘端实现图像 / 传感器 / 语音多模态数据的实时采集、智能分析与异常预警。</div>
+    <div class="p-list">
+      <div class="p-li"><span class="dot"></span><span><b>模型训练与量化</b>：训练目标检测 / 图像分类模型并完成量化，适配 ≥3.0 TOPS 边缘算力，兼顾精度与推理性能。</span></div>
+      <div class="p-li"><span class="dot"></span><span><b>边缘端部署</b>：部署至 NLE-AI800 平台实现本地推理，突出「本地处理、低延迟、断网可用」特性。</span></div>
+      <div class="p-li"><span class="dot"></span><span><b>多模态监测</b>：集成语音识别控制、视觉检测与传感器采集，构建端到端智慧农业监测方案。</span></div>
+    </div>
+    <div class="p-out">竞赛形式：2 小时现场实操（语音 40% + 图像 30% + AI 应用 30%）</div>
+  </div>
+</section>
+
+<!-- ================= AWARDS ================= -->
+<section class="sec">
+  <div class="sec-h"><div class="sec-t">竞赛荣誉</div><div class="sec-e">Honors</div></div>
+  <div class="card">
+    <div class="award"><div class="medal-ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></div><div class="a-body">
+      <div class="a-name">蓝桥杯全国软件和信息技术专业人才大赛<br>Python 程序设计大学组</div>
+      <div class="a-meta"><span class="a-level">省赛一等奖</span><span class="a-year">2026</span></div>
+    </div></div>
+    <div class="award"><div class="medal-ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></div><div class="a-body">
+      <div class="a-name">蓝桥杯全国软件和信息技术专业人才大赛<br>Python 程序设计大学组 · 全国总决赛</div>
+      <div class="a-meta"><span class="a-level">全国三等奖</span><span class="a-year">2026</span></div>
+    </div></div>
+    <div class="award"><div class="medal-ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></div><div class="a-body">
+      <div class="a-name">第十五届「挑战杯」广东大学生创业计划竞赛<br>板演金睛 · 高精度电子基板缺陷智能检测系统</div>
+      <div class="a-meta"><span class="a-level">省赛铜奖</span><span class="a-year">2026</span></div>
+    </div></div>
+    <div class="award"><div class="medal-ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></div><div class="a-body">
+      <div class="a-name">广东省大学生计算机设计大赛<br>边缘智能应用专项挑战赛（高职组）</div>
+      <div class="a-meta"><span class="a-level">省赛三等奖</span><span class="a-year">2026</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= ATTACHMENTS ================= -->
+<section class="sec">
+  <div class="sec-h"><div class="sec-t">附件作品</div><div class="sec-e">Portfolio</div></div>
+  <a class="att" href="王腾文个人简历.pdf" target="_blank" rel="noopener">
+    <div class="att-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+    <div><div class="att-t">完整版个人简历（PDF）</div><div class="att-s">2 页 · 含项目细节与技术栈</div></div>
+    <div class="att-go">下载</div>
+  </a>
+  <a class="att" href="https://github.com/qt-code-t" target="_blank" rel="noopener">
+    <div class="att-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg></div>
+    <div><div class="att-t">GitHub 代码主页</div><div class="att-s">github.com/qt-code-t</div></div>
+    <div class="att-go">打开</div>
+  </a>
+  <a class="att" href="#projects" rel="noopener">
+    <div class="att-ico"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><circle cx="16.5" cy="16.5" r="3.5"/></svg></div>
+    <div><div class="att-t">作品集 · 项目说明</div><div class="att-s">2 个项目 · 含技术方案与产出</div></div>
+    <div class="att-go">查看</div>
+  </a>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="f-badge"><span class="f-dot"></span>二维码内容支持随时更新</div>
+  <div class="f-line">本页面为个人线上简历 · 由个人二维码永久承载</div>
+  <div class="f-line">更新于 2026.12 · 广东南华工商学院</div>
+</footer>
+
+</body>
+</html>
